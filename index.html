@@ -66,9 +66,8 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- category circles ---------- */
 .circles{padding:26px 0 8px}
-.circles-row{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 12px;justify-content:flex-start}
-.circles-row::-webkit-scrollbar{display:none}
-@media(min-width:900px){.circles-row{justify-content:center;gap:30px;flex-wrap:wrap;overflow:visible}}
+.circles-row{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;padding:6px 2px 12px}
+@media(min-width:900px){.circles-row{gap:30px}}
 .cat{flex:0 0 auto;width:80px;background:none;border:0;padding:0;text-align:center}
 @media(min-width:900px){.cat{width:96px}}
 .cat img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:1px solid var(--hairline);background:#fff;transition:transform .22s,box-shadow .22s}
@@ -119,34 +118,44 @@ a{color:inherit;text-decoration:none}
 .card-media{position:relative;background:#fff;cursor:pointer;overflow:hidden}
 .card-media img{width:100%;aspect-ratio:1/1;object-fit:contain;padding:8px;mix-blend-mode:multiply;transition:transform .55s cubic-bezier(.2,.7,.3,1)}
 .card:hover .card-media img{transform:scale(1.055)}
-.badge-sale{position:absolute;top:10px;inset-inline-start:10px;background:var(--rose-soft);color:#9C4A57;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.badge-sale{position:absolute;top:10px;inset-inline-end:10px;background:var(--rose-soft);color:#9C4A57;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
 .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card-name{font-size:14px;font-weight:500;line-height:1.5;color:var(--ink);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px;cursor:pointer;text-align:center}
 .price-row{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:auto}
 .price{font-size:16.5px;font-weight:800;color:var(--brown-dk)}
 .price small{font-size:12px;font-weight:500}
-.was{font-size:12.5px;color:var(--ink-3);text-decoration:line-through}
+.was{font-size:16.5px;color:var(--ink-3);text-decoration:line-through;font-weight:500}
 .ask{font-size:13.5px;font-weight:700;color:var(--ink-2)}
-.card-btn{margin-top:6px;width:100%;height:42px;border-radius:10px;border:1px solid var(--brown);background:var(--brown);color:#fff;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .16s}
+.card-btn{margin-top:6px;width:100%;height:42px;border-radius:14px;border:1px solid var(--brown);background:var(--brown);color:#fff;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .16s}
 .card-btn:hover{background:var(--brown-dk)}
 .card-btn.alt{background:transparent;color:var(--brown-dk)}
 .card-btn.alt:hover{background:var(--brown-soft)}
 .card-btn svg{width:16px;height:16px}
 
 /* chips */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 18px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-@media(min-width:900px){.chips{flex-wrap:wrap;justify-content:center}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:2px 0 18px}
 .chip{flex:0 0 auto;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--hairline);background:#fff;color:var(--ink-2);font-size:13.5px;font-weight:500;transition:.16s}
 .chip:hover{border-color:var(--brown);color:var(--ink)}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--sand)}
 .more{display:flex;justify-content:center;padding:26px 0 6px}
 .empty{text-align:center;color:var(--ink-2);padding:40px 0}
 
-/* ---------- brands ---------- */
-.brands{background:var(--sand);margin-top:46px;padding:34px 0}
-.brand-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.brand-chip{background:var(--page);border:1px solid var(--hairline);border-radius:999px;padding:9px 20px;font-size:14px;font-weight:500;color:var(--ink);letter-spacing:.02em}
+/* ---------- brands wall ---------- */
+.brands{background:var(--sand);margin-top:38px;padding:30px 0 34px}
+.brand-wall{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--hairline);border-radius:16px;overflow:hidden;background:var(--page)}
+.brand-cell{display:grid;place-items:center;min-height:82px;padding:12px;border-inline-end:1px solid var(--hairline);border-bottom:1px solid var(--hairline);font-size:14.5px;font-weight:700;letter-spacing:.03em;color:var(--ink);text-align:center}
+.brand-cell:nth-child(3n){border-inline-end:0}
+.brand-cell:nth-child(n+7){border-bottom:0}
+@media(min-width:760px){.brand-cell{min-height:96px;font-size:16.5px}}
+
+/* ---------- perks ---------- */
+.perks{background:var(--sand);border-top:1px solid var(--hairline);padding:26px 0}
+.perks-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 14px}
+@media(min-width:800px){.perks-grid{grid-template-columns:repeat(4,1fr);gap:26px}}
+.perk{text-align:center}
+.perk svg{width:26px;height:26px;color:var(--brown-dk);margin:0 auto 7px;display:block}
+.perk b{display:block;font-size:14.5px;font-weight:700}
+.perk span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.45}
 
 /* ---------- steps ---------- */
 .steps{display:grid;gap:14px}
@@ -157,9 +166,9 @@ a{color:inherit;text-decoration:none}
 .step p{margin:0;color:var(--ink-2);font-size:14px}
 
 /* ---------- footer ---------- */
-.foot{margin-top:52px;background:var(--ink);color:var(--sand);padding:44px 0 0}
+.foot{margin-top:0;background:var(--ink);color:var(--sand);padding:40px 0 0}
 .foot-grid{display:grid;gap:28px;grid-template-columns:1fr}
-@media(min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr;gap:36px}}
+@media(min-width:760px){.foot-grid{grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}}
 .foot h4{margin:0 0 12px;font-size:12.5px;letter-spacing:.16em;color:#C9B7A8;font-weight:700}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .foot a,.foot li{color:#F0E5D9;font-size:14.5px}
@@ -218,22 +227,13 @@ a{color:inherit;text-decoration:none}
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track" id="tickerTrack">
-    <span>منتجات أصلية ١٠٠٪</span><span>الدفع عند الاستلام</span><span>التوصيل ٤٠ جنيه لأقرب محطة مترو</span><span>الطلب على واتساب</span>
+    <span>منتجات أصلية ١٠٠٪</span><span>اطلبي على واتساب</span>
   </div>
 </div>
 
 <header class="hdr">
   <div class="wrap">
     <div class="hdr-in">
-      <div class="hdr-start">
-        <button class="iconbtn" id="menuBtn" aria-label="الأقسام" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-      <a class="brand" href="#top" aria-label="بوتيك أسيل">
-        <svg class="brand-bow" viewBox="0 0 64 40" aria-hidden="true"><path d="M32 20C24 6 8 2 4 10c-3 7 6 15 28 10z" fill="#e8a0ad"/><path d="M32 20c8-14 24-18 28-10 3 7-6 15-28 10z" fill="#e8a0ad"/><path d="M32 20C22 28 12 36 8 34c-3-2 4-10 24-14zM32 20c10 8 20 16 24 14 3-2-4-10-24-14z" fill="#d6808f"/><ellipse cx="32" cy="20" rx="6" ry="5.5" fill="#c4647a"/></svg>
-        <span class="wordmark">BoutiQue aSiL</span>
-      </a>
       <div class="hdr-end">
         <button class="iconbtn" id="searchBtn" aria-label="بحث">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -241,6 +241,15 @@ a{color:inherit;text-decoration:none}
         <button class="iconbtn cartbtn" id="cartBtn" aria-label="السلة">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
           <span class="badge" id="cartBadge" hidden>0</span>
+        </button>
+      </div>
+      <a class="brand" href="#top" aria-label="بوتيك أسيل">
+        <svg class="brand-bow" viewBox="0 0 64 40" aria-hidden="true"><path d="M32 20C24 6 8 2 4 10c-3 7 6 15 28 10z" fill="#e8a0ad"/><path d="M32 20c8-14 24-18 28-10 3 7-6 15-28 10z" fill="#e8a0ad"/><path d="M32 20C22 28 12 36 8 34c-3-2 4-10 24-14zM32 20c10 8 20 16 24 14 3-2-4-10-24-14z" fill="#d6808f"/><ellipse cx="32" cy="20" rx="6" ry="5.5" fill="#c4647a"/></svg>
+        <span class="wordmark">BoutiQue aSiL</span>
+      </a>
+      <div class="hdr-start">
+        <button class="iconbtn" id="menuBtn" aria-label="الأقسام" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
@@ -298,15 +307,16 @@ a{color:inherit;text-decoration:none}
 
   <section class="brands">
     <div class="wrap">
-      <div class="sec-head" style="margin-bottom:20px">
+      <div class="sec-head" style="margin-bottom:18px">
         <span class="eyebrow">ماركات عندنا</span>
-        <h2>أسماء بتثقوا فيها</h2>
+        <h2>أسماء بنبيعها فعلًا</h2>
+        <p>منها العالمي ومنها الكوري.</p>
       </div>
-      <div class="brand-chips" id="brandChips"></div>
+      <div class="brand-wall" id="brandWall"></div>
     </div>
   </section>
 
-  <section class="wrap sec">
+  <section class="wrap sec" id="how">
     <div class="sec-head">
       <span class="eyebrow">خطوتين وخلاص</span>
       <h2>إزاي تطلب</h2>
@@ -319,6 +329,29 @@ a{color:inherit;text-decoration:none}
   </section>
 </main>
 
+<section class="perks" id="perks">
+  <div class="wrap">
+    <div class="perks-grid">
+      <div class="perk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
+        <b>أصلي ١٠٠٪</b><span>منتجات أصلية مش مقلدة</span>
+      </div>
+      <div class="perk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>
+        <b>التوصيل ٤٠ جنيه</b><span>لأقرب محطة مترو ليكي</span>
+      </div>
+      <div class="perk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+        <b>استرجاع سهل</b><span>أي مشكلة كلمينا على واتساب</span>
+      </div>
+      <div class="perk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v9H4z"/><path d="M4 10l1.5-4h13L20 10"/><path d="M12 6v13"/></svg>
+        <b>هدايا جاهزة</b><span>بوكسات بتتبعت كهدية</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
@@ -327,11 +360,19 @@ a{color:inherit;text-decoration:none}
         <p>ميكب وعناية وعطور وبوكسات هدايا. اختاري بالاسم أو الكود واطلبي على واتساب.</p>
       </div>
       <div>
-        <h4>الأقسام</h4>
+        <h4>تسوّق</h4>
         <ul id="footCats"></ul>
       </div>
       <div>
-        <h4>تواصلي معانا</h4>
+        <h4>سياسات</h4>
+        <ul>
+          <li><a href="#how">إزاي تطلب</a></li>
+          <li><a href="#perks">التوصيل والدفع</a></li>
+          <li><a href="#perks">الاسترجاع</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
         <ul>
           <li><a href="https://wa.me/201019383063" target="_blank" rel="noreferrer">واتساب</a></li>
           <li><a href="https://t.me/BoutiQueasia" target="_blank" rel="noreferrer">قناة التليجرام</a></li>
@@ -513,7 +554,7 @@ function renderBoxes() {
   observeCards();
 }
 function renderBrands() {
-  document.getElementById('brandChips').innerHTML = brandList.map(b => `<span class="brand-chip">${b}</span>`).join('');
+  document.getElementById('brandWall').innerHTML = brandList.map(b => `<div class="brand-cell">${b}</div>`).join('');
 }
 function renderFootCats() {
   document.getElementById('footCats').innerHTML = CATS.slice(0, 8).map(c => `<li><a href="#shop" data-cat="${c.name}">${c.name}</a></li>`).join('');
@@ -550,7 +591,7 @@ function renderDrawer() {
     <p class="hint">هيتفتح واتساب ومعاه تفاصيل طلبك جاهزة.</p>`;
 }
 const openDrawer = () => { renderDrawer(); document.getElementById('drawer').classList.add('on'); };
-const closeAll = () => { document.getElementById('drawer').classList.remove('on'); document.getElementById('modal').classList.remove('on'); };
+const closeAll = () => { document.getElementById('drawer').classList.remove('on'); document.getElementById('modal').classList.remove('on'); if (location.hash.indexOf('#p=') === 0) history.replaceState(null, '', location.pathname + location.search); };
 
 /* ---- quick view ---- */
 function openProduct(code) {
@@ -571,6 +612,8 @@ function openProduct(code) {
       ${p.desc ? `<p class="modal-desc">${p.desc}</p>` : ''}
     </div>`;
   document.getElementById('modal').classList.add('on');
+  const h = '#p=' + (p.code || p.id);
+  if (location.hash !== h) history.replaceState(null, '', h);
 }
 
 /* ---- data ---- */
@@ -588,10 +631,12 @@ async function boot() {
   PRODUCTS.forEach(p => { if (p.cat) map.set(p.cat, (map.get(p.cat) || 0) + 1); });
   CATS = [...map.entries()].map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n);
 
-  const BRANDS = ['Sheglam','Medicube','L.A. Girl','Dove','Laneige','The Body Shop','Purito','Althea','Ibraq','Assaf','Snail Candy','Cyrille','Kuza','Kesh King','Sudocrem','Bobana','Troplana','Monaya','Elegante','Rose Berry','Starville','Khamrah'];
-  brandList = BRANDS.filter(b => PRODUCTS.some(p => (p.name || '').toLowerCase().includes(b.toLowerCase())));
+  const BRANDS = ['SHEGLAM','Lattafa','تروبلانا Troplana','Medicube','Laneige','L.A. Girl','Dove','The Body Shop','Purito'];
+  brandList = BRANDS.filter(b => PRODUCTS.some(p => (p.name || '').toLowerCase().includes(b.split(' ')[0].toLowerCase())));
 
   renderCircles(); renderChips(); renderGrid(); renderBoxes(); renderBrands(); renderFootCats(); paintBadge();
+  const m = location.hash.match(/^#p=(.+)$/);
+  if (m) openProduct(decodeURIComponent(m[1]));
 }
 
 /* ---- events ---- */
@@ -646,6 +691,11 @@ document.getElementById('search').addEventListener('input', e => {
   st = setTimeout(() => { q = v; shown = 24; renderGrid(); }, 140);
 });
 document.getElementById('moreBtn').onclick = () => { shown += 24; renderGrid(); };
+window.addEventListener('hashchange', () => {
+  const m = location.hash.match(/^#p=(.+)$/);
+  if (m) openProduct(decodeURIComponent(m[1]));
+  else document.getElementById('modal').classList.remove('on');
+});
 document.getElementById('tickerTrack').innerHTML += document.getElementById('tickerTrack').innerHTML;
 boot();
 </script>
