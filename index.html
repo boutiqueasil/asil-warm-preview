@@ -54,7 +54,8 @@ a{color:inherit;text-decoration:none}
 .hdr-end{display:flex;gap:2px;justify-self:end;align-items:center}
 .brand{display:flex;align-items:center;gap:10px;justify-self:center}
 .brand-bow{width:34px;height:22px;flex:0 0 auto}
-.wordmark{font-family:'Great Vibes',cursive;font-size:30px;line-height:1;color:var(--ink);margin:0}
+.wordmark{font-family:'Great Vibes',cursive;font-size:26px;line-height:1.1;color:var(--ink);margin:0;white-space:nowrap}
+@media(max-width:600px){.wordmark{font-size:22px}.brand-bow{width:26px;height:17px}}
 @media(min-width:900px){.wordmark{font-size:38px}.brand-bow{width:42px;height:27px}}
 .cartbtn{position:relative}
 .badge{position:absolute;top:2px;left:2px;min-width:19px;height:19px;border-radius:999px;background:var(--brown);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
@@ -598,7 +599,7 @@ function renderBrands() {
   document.getElementById('brandWall').innerHTML = brandList.map(b => `<div class="brand-cell">${b}</div>`).join('');
 }
 function renderFootCats() {
-  document.getElementById('footCats').innerHTML = CATS.slice(0, 8).map(c => `<li><a href="#shop" data-cat="${c.name}">${c.name}</a></li>`).join('');
+  document.getElementById('footCats').innerHTML = CATS.slice(0, 6).map(c => `<li><a href="#shop" data-cat="${c.name}">${c.name}</a></li>`).join('');
 }
 
 /* ---- drawer ---- */
