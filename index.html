@@ -232,7 +232,9 @@ a{color:inherit;text-decoration:none}
 .rev-tab{position:fixed;top:50%;inset-inline-start:0;transform:translateY(-50%);z-index:65;background:var(--brick);color:#fff;border:0;border-radius:10px 0 0 10px;padding:14px 9px;display:flex;align-items:center;gap:6px;box-shadow:-4px 0 16px rgba(46,38,34,.18)}
 .rev-tab .vtext{writing-mode:vertical-rl;font-size:12.5px;font-weight:700;letter-spacing:.14em}
 .rev-tab svg{width:14px;height:14px}
-@media(max-width:900px){.rev-tab{top:auto;bottom:104px;transform:none;padding:10px 6px}.rev-tab .vtext{font-size:11px;letter-spacing:.1em}}
+@media(max-width:900px){.rev-tab{display:none}}
+.rev-inline{display:none}
+@media(max-width:900px){.rev-inline{display:block}}
 .rev-drawer{position:fixed;inset:0;z-index:105;display:none}
 .rev-drawer.on{display:block}
 .rev-panel{position:absolute;inset-block:0;inset-inline-start:0;width:min(430px,94vw);background:var(--page);display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
@@ -322,6 +324,15 @@ a{color:inherit;text-decoration:none}
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty" hidden>مفيش منتج بالاسم ده. جرّبي كلمة تانية أو امسحي البحث.</div>
     <div class="more" id="moreWrap" hidden><button class="btn btn-ghost btn-sm" id="moreBtn">شوفي منتجات أكتر</button></div>
+  </section>
+
+  <section class="wrap sec rev-inline" id="reviews">
+    <div class="sec-head">
+      <span class="eyebrow">آراء العميلات</span>
+      <h2>ريفيوهات حقيقية</h2>
+      <p>صور من محادثات العميلات زي ما هي.</p>
+    </div>
+    <div style="display:flex;justify-content:center"><button class="btn btn-ghost" data-rev>شوفي الريفيوهات</button></div>
   </section>
 
   <section class="brands">
@@ -747,7 +758,9 @@ function renderReviews() {
   }
   body.innerHTML = REVIEWS.map(r => `<figure class="rev-shot"><img src="${r.img}" alt="" loading="lazy"></figure>`).join('');
 }
-document.getElementById('revTab').onclick = () => { renderReviews(); document.getElementById('revDrawer').classList.add('on'); };
+const openRev = () => { renderReviews(); document.getElementById('revDrawer').classList.add('on'); };
+document.getElementById('revTab').onclick = openRev;
+document.querySelectorAll('[data-rev]').forEach(b => b.onclick = openRev);
 window.addEventListener('scroll', () => {
   document.querySelector('.hdr').classList.toggle('scrolled', window.scrollY > 8);
 }, { passive: true });
