@@ -107,10 +107,10 @@ a{color:inherit;text-decoration:none}
 .sec-head p{margin:8px 0 0;color:var(--ink-2);font-size:15px}
 
 /* ---------- product grid + card ---------- */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;grid-auto-rows:1fr}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}
-.card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card{height:100%;background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
 .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--hairline)}
 .card.reveal{opacity:0;transform:translateY(18px) scale(.985);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1),box-shadow .2s,border-color .2s}
 .card.reveal.in{opacity:1;transform:none}
@@ -127,9 +127,9 @@ a{color:inherit;text-decoration:none}
 .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card-name{font-size:14px;font-weight:500;line-height:1.5;color:var(--ink);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px;cursor:pointer;text-align:center}
 .price-row{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:auto}
-.price{font-size:16.5px;font-weight:800;color:var(--brown-dk)}
+.price{font-size:18px;font-weight:800;color:var(--ink)}
 .price small{font-size:12px;font-weight:500}
-.was{font-size:16.5px;color:var(--ink-3);text-decoration:line-through;font-weight:500}
+.was{font-size:15px;color:var(--ink-3);text-decoration:line-through;font-weight:500}
 .ask{font-size:13.5px;font-weight:700;color:var(--ink-2)}
 .card-btn{margin-top:6px;width:100%;height:42px;border-radius:14px;border:1px solid var(--brown);background:var(--brown);color:#fff;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .16s}
 .card-btn:hover{background:var(--brown-dk)}
